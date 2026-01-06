@@ -3,6 +3,14 @@ namespace SpriteKind {
     export const bullet1 = SpriteKind.create()
     export const bullet2 = SpriteKind.create()
 }
+sprites.onOverlap(SpriteKind.Player, SpriteKind.bullet2, function (sprite, otherSprite) {
+    info.player1.changeLifeBy(-1)
+    otherSprite.destroy()
+    scene.cameraShake(4, 100)
+    if (info.player2.life() < 10) {
+        info.player2.changeLifeBy(1)
+    }
+})
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     projectile1 = sprites.createProjectileFromSprite(img`
         . . c c c c . . 
@@ -18,30 +26,6 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     projectile1.startEffect(effects.warmRadial)
     scene.cameraShake(2, 100)
     music.pewPew.play()
-})
-controller.player2.onButtonEvent(ControllerButton.A, ControllerButtonEvent.Pressed, function () {
-    projectile2 = sprites.createProjectileFromSprite(img`
-        . . c c c c . . 
-        . c 8 8 8 8 c . 
-        c 8 8 6 6 8 8 c 
-        c 8 6 6 6 6 8 c 
-        c 8 6 6 6 6 8 c 
-        c 8 8 6 6 8 8 c 
-        . c 8 8 8 8 c . 
-        . . c c c c . . 
-        `, mySprite2, horizontal2 * 300, vertical2 * -300)
-    projectile2.setKind(SpriteKind.bullet2)
-    projectile2.startEffect(effects.coolRadial)
-    scene.cameraShake(2, 100)
-    music.pewPew.play()
-})
-sprites.onOverlap(SpriteKind.Player, SpriteKind.bullet2, function (sprite, otherSprite) {
-    info.player1.changeLifeBy(-1)
-    otherSprite.destroy()
-    scene.cameraShake(4, 100)
-    if (info.player2.life() < 10) {
-        info.player2.changeLifeBy(1)
-    }
 })
 function 스토리 () {
     scene.setBackgroundImage(img`
@@ -384,14 +368,6 @@ function 스토리 () {
     pause(100)
     game.splash("TAKE REVANGE ON HIM!!!")
 }
-sprites.onOverlap(SpriteKind.player2, SpriteKind.bullet1, function (sprite, otherSprite) {
-    info.player2.changeLifeBy(-1)
-    otherSprite.destroy()
-    scene.cameraShake(4, 100)
-    if (info.player1.life() < 10) {
-        info.player1.changeLifeBy(1)
-    }
-})
 function 시작 () {
     for (let value of sprites.allOfKind(SpriteKind.Player)) {
         value.destroy()
@@ -679,12 +655,36 @@ info.player2.onLifeZero(function () {
     game.splash("1P WIN!")
     시작()
 })
-let pokeguy2: Sprite = null
-let pokeguy: Sprite = null
+controller.player2.onButtonEvent(ControllerButton.A, ControllerButtonEvent.Pressed, function () {
+    projectile2 = sprites.createProjectileFromSprite(img`
+        . . c c c c . . 
+        . c 8 8 8 8 c . 
+        c 8 8 6 6 8 8 c 
+        c 8 6 6 6 6 8 c 
+        c 8 6 6 6 6 8 c 
+        c 8 8 6 6 8 8 c 
+        . c 8 8 8 8 c . 
+        . . c c c c . . 
+        `, mySprite2, horizontal2 * 300, vertical2 * -300)
+    projectile2.setKind(SpriteKind.bullet2)
+    projectile2.startEffect(effects.coolRadial)
+    scene.cameraShake(2, 100)
+    music.pewPew.play()
+})
+sprites.onOverlap(SpriteKind.player2, SpriteKind.bullet1, function (sprite, otherSprite) {
+    info.player2.changeLifeBy(-1)
+    otherSprite.destroy()
+    scene.cameraShake(4, 100)
+    if (info.player1.life() < 10) {
+        info.player1.changeLifeBy(1)
+    }
+})
 let vertical2 = 0
 let horizontal2 = 0
-let mySprite2: Sprite = null
 let projectile2: Sprite = null
+let mySprite2: Sprite = null
+let pokeguy2: Sprite = null
+let pokeguy: Sprite = null
 let vertial1 = 0
 let horizontal1 = 0
 let mySprite: Sprite = null
